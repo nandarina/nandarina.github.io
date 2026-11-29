@@ -214,6 +214,7 @@ compress_html:
     envs: [development]
 
 exclude:
+  - backend
   - preview
   - "*.gem"
   - "*.gemspec"
@@ -235,3 +236,6 @@ jekyll-archives:
 
 # Keep sample content visibly identified until replaced with personal work.
 design_preview: true
+
+# Public endpoint only. DB credentials belong on the Cafe24 server.
+blog_api_url: "https://nandarina7.cafe24.com/portfolio-api/index.php"

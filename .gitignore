@@ -29,3 +29,8 @@ package-lock.json
 
 # Local static QA output
 preview/
+
+# Real backend credentials and runtime files
+backend/private/config.php
+backend/public/uploads/*
+!backend/public/uploads/.htaccess

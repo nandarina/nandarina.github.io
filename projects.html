@@ -1,0 +1,7 @@
+---
+layout: notebook
+title: Projects
+section: projects
+permalink: /projects/
+---
+<section class="page-intro"><p class="eyebrow">A SMALL COLLECTION OF BUILDS</p><h1>Ideas, put to work<span class="blue">.</span></h1><p>Selected projects, with room for the problem, the process,<br>and the part I played.</p></section><div class="project-grid projects-page">{% assign selected_projects = site.projects | sort: 'number' %}{% for project in selected_projects %}{% include project-card.html %}{% endfor %}</div><div class="closing-note"><span>MORE THAN A FINISHED SCREEN</span><p>Each project tells one story. The notebook holds the things learned along the way.</p><a class="link" href="{{ '/blog/' | relative_url }}">Explore the blog →</a></div>

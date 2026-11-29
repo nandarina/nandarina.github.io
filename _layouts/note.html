@@ -1,0 +1,5 @@
+---
+layout: notebook
+---
+<article class="post"><a class="link" href="{{ '/blog/' | relative_url }}">← Back to the notebook</a><header class="post-header"><p class="eyebrow">{{ page.topic | default: 'Notes' | escape }} {% if page.demo %}<span class="demo-label">Demo post</span>{% endif %}</p><h1>{{ page.title | escape }}</h1><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %d, %Y' }}</time>{% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}</header><div class="prose">{{ content }}</div></article>
+{% if page.math %}<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>{% endif %}

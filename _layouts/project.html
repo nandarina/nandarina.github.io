@@ -1,0 +1,4 @@
+---
+layout: notebook
+---
+<article class="post"><a class="link" href="{{ '/projects/' | relative_url }}">← All projects</a><header class="post-header"><p class="eyebrow">{{ page.kind }} {% if page.demo %}<span class="demo-label">Demo project</span>{% endif %}</p><h1>{{ page.title }}</h1><p>{{ page.description }}</p><p class="meta">{{ page.stack }}</p></header><div class="project-art detail-art {{ page.art }}" aria-hidden="true"><span class="art-orbit"></span><span class="art-core"></span><span class="art-label">{{ page.title | upcase }}</span></div><div class="prose">{{ content }}</div></article>

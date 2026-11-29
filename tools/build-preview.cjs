@@ -37,8 +37,8 @@ async function page(doc, url, site) {
  }).sort((a,b)=>b.date-a.date);
  const projects=fs.readdirSync(path.join(root,'_projects')).filter(x=>/\.(md|markdown)$/.test(x)).map(name=>({...document('_projects/'+name),url:'/projects/'+name.replace(/\.(md|markdown)$/,'')+'/',layout:'project',markdown:true}));
  const site={...config,posts,projects};let count=0;
- for (const name of ['index.html','blog.html','projects.html','wordpress-post.html','404.html']) {const doc=document(name);await page(doc,doc.permalink || '/',site);count++;}
+ for (const name of ['index.html','blog.html','projects.html','blog-post.html','404.html']) {const doc=document(name);await page(doc,doc.permalink || '/',site);count++;}
  for (const doc of [...posts,...projects]) {await page(doc,doc.url,site);count++;}
- for(const dir of ['css','js'])fs.cpSync(path.join(root,'assets',dir),path.join(root,'preview/assets',dir),{recursive:true});
+ for(const dir of ['css','js','lib'])fs.cpSync(path.join(root,'assets',dir),path.join(root,'preview/assets',dir),{recursive:true});
  console.log(`Rendered ${count} pages with Liquid and Markdown. This preview does not replace a Jekyll build.`);
 })().catch(e=>{console.error(e);process.exitCode=1;});

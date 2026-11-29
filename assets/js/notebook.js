@@ -1,6 +1,5 @@
 (() => {
   const buttons = [...document.querySelectorAll('[data-filter]')];
-  const entries = [...document.querySelectorAll('[data-topic]')];
   const search = document.getElementById('note-search');
   const params = new URLSearchParams(location.search);
   let topic = params.get('topic') || 'all';
@@ -10,7 +9,7 @@
     const query = search.value.trim().toLowerCase();
     let count = 0;
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === topic)));
-    entries.forEach(entry => {
+    document.querySelectorAll('[data-topic]').forEach(entry => {
       entry.hidden = (topic !== 'all' && entry.dataset.topic !== topic) || !entry.textContent.toLowerCase().includes(query);
       if (!entry.hidden) count++;
     });
@@ -26,5 +25,6 @@
   buttons.forEach(b => b.addEventListener('click', () => { topic = b.dataset.filter; update(); }));
   search.addEventListener('input', () => update());
   document.getElementById('reset-search').addEventListener('click', () => { topic = 'all'; search.value = ''; update(); search.focus(); });
+  document.addEventListener('notes-updated', () => update(false));
   update(false);
 })();

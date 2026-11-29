@@ -32,3 +32,7 @@ Three demo projects and six demo posts illustrate the finished layout. They are 
 ## Verification
 
 Liquid and Markdown preview generation, JavaScript syntax, local links, and browser navigation/search/filter checks have been completed. The full Jekyll build requires Ruby/Bundler, which are not installed in this editing environment.
+
+## WordPress writing backend
+
+The Blog can read published posts directly from Cafe24 WordPress at visit time. No DB or administrator credentials are stored in the frontend. See [WordPress setup](docs/WORDPRESS.md) for the one-time category setup and current limitations.

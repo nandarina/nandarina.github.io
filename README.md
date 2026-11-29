@@ -33,6 +33,8 @@ Three demo projects and six demo posts illustrate the finished layout. They are 
 
 Liquid and Markdown preview generation, JavaScript syntax, local links, and browser navigation/search/filter checks have been completed. The full Jekyll build requires Ruby/Bundler, which are not installed in this editing environment.
 
-## WordPress writing backend
+## PHP writing backend
 
-The Blog can read published posts directly from Cafe24 WordPress at visit time. No DB or administrator credentials are stored in the frontend. See [WordPress setup](docs/WORDPRESS.md) for the one-time category setup and current limitations.
+The frontend reads public notes from a custom PHP API on Cafe24. WordPress is not used for writing or storage. The new backend uses separate `portfolio_` tables and its own administrator page. See [installation and API guide](docs/BACKEND.md). Real credentials stay in a private server-side config file and are never committed.
+
+Create the upload bundle with `python tools/package-backend.py`. Backend files are excluded from GitHub Pages. Cafe24 installation is a separate step that requires owner access.

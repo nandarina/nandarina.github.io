@@ -1,5 +1,9 @@
 # Writing and projects
 
+For new live blog posts, use the custom PHP administrator after Cafe24 installation.
+See [backend setup](BACKEND.md). The Markdown instructions below are for static
+notes and the existing design samples.
+
 ## Blog posts
 
 Create `_posts/YYYY-MM-DD-short-title.md`:

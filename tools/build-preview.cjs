@@ -32,10 +32,10 @@ async function page(doc, url, site) {
 }
 (async()=>{
  const config=YAML.parse(read('_config.yml'));
- const posts=fs.readdirSync(path.join(root,'_posts')).filter(x=>x.endsWith('.md')).map(name=>{
+ const posts=fs.readdirSync(path.join(root,'_posts')).filter(x=>/\.(md|markdown)$/.test(x)).map(name=>{
   const doc=document('_posts/'+name);return {...doc,date:new Date(name.slice(0,10)+'T12:00:00+09:00'),url:doc.permalink,layout:'note',markdown:true};
  }).sort((a,b)=>b.date-a.date);
- const projects=fs.readdirSync(path.join(root,'_projects')).filter(x=>x.endsWith('.md')).map(name=>({...document('_projects/'+name),url:'/projects/'+name.replace(/\.md$/,'')+'/',layout:'project',markdown:true}));
+ const projects=fs.readdirSync(path.join(root,'_projects')).filter(x=>/\.(md|markdown)$/.test(x)).map(name=>({...document('_projects/'+name),url:'/projects/'+name.replace(/\.(md|markdown)$/,'')+'/',layout:'project',markdown:true}));
  const site={...config,posts,projects};let count=0;
  for (const name of ['index.html','blog.html','projects.html','404.html']) {const doc=document(name);await page(doc,doc.permalink || '/',site);count++;}
  for (const doc of [...posts,...projects]) {await page(doc,doc.url,site);count++;}
